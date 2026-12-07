@@ -28,6 +28,7 @@ Regra prática: **se não está no git, não aconteceu.**
 | Histórico de PR (revisor, aprovação, checks) | 27001 A.5.3, A.8.32 | GitHub | Vida do repositório |
 | `docs/ADR-*.md` | 27001 A.8.27 · 42001 A.6.2.3 | Repo, versionado | Permanente |
 | Aceite de risco residual pelo Tech Lead | 27001 A.5.4 · 42001 A.3.2 | No artifact, com nome e data | 3 anos |
+| Bypass de regra: `docs/bypass/pedidos/`, `aprovados/`, `USOS.jsonl`, `REGISTRO.md` | 27001 A.5.15, A.8.2, A.5.3 · 42001 A.6 | Repo, versionado (`docs/ADR-011`) | 3 anos |
 
 **Por que 3 anos:** é um ciclo completo de certificação ISO (auditoria inicial + duas de manutenção). Retenção menor deixa o primeiro ciclo sem lastro.
 
@@ -50,7 +51,7 @@ Poucas e acionáveis. Métrica que ninguém usa para decidir é teatro de confor
 | **M3** | Taxa de reprovação no review | vereditos REPROVADO ÷ total de vereditos | Sem meta — é **termômetro**. Subiu muito: spec fraca ou task grande. Caiu a zero: review virou carimbo | Trimestral |
 | **M4** | Tamanho de PR | linhas alteradas por PR mesclado | ≥80% dentro de 200–400 linhas | Trimestral |
 | **M5** | Disparos de trava | execuções bloqueadas por hook, e quantas eram falso positivo | Falso positivo <10% dos disparos | Trimestral |
-| **M6** | Exceções autorizadas pelo Tech Lead | contagem + motivo | Tendência decrescente; exceção recorrente = a regra está errada, corrija a regra | Semestral |
+| **M6** | Exceções autorizadas pelo Tech Lead | contagem + motivo; fonte: linhas de `docs/bypass/REGISTRO.md` (e quantas com `autoautorizado: sim`) | Tendência decrescente; exceção recorrente = a regra está errada, corrija a regra | Semestral |
 | **M7** | Incidentes de dado em contexto de IA | contagem (`praticas/10` §7) | **0**. Qualquer ocorrência dispara análise de causa | Imediato + trimestral |
 | **M8** | Cobertura de avaliação de impacto | tasks com gatilho que têm `impacto-ia.md` ÷ tasks com gatilho | **100%** | Semestral |
 | **M9** | Eficiência de contexto | custo equivalente por fatia, razão de cache por execução e custo em excesso da seção "Cache quebrado" (`scripts/telemetria/relatorio-custos.mjs`) | Razão de cache ≤ `telemetria.razao_cache_alerta` (`praticas/00`) na maioria das execuções. É termômetro de custo: **nunca** se melhora afrouxando M1–M3 (`docs/ADR-009`) | Trimestral |

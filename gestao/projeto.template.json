@@ -1,0 +1,28 @@
+{
+  "nome": "NomeDoProjeto",
+  "adr_prefixo": "XX",
+  "atualizado": "AAAA-MM-DD",
+  "fases": [
+    {
+      "id": 0,
+      "nome": "Fundação",
+      "status": "andamento",
+      "itens": [
+        {
+          "t": "Playbook inicializado (node scripts/init-playbook.mjs)",
+          "s": "feito"
+        },
+        {
+          "t": "Preencher praticas/00-stack-e-defaults.md",
+          "s": "pendente"
+        },
+        {
+          "t": "Branch protection em main (ONBOARDING §2 passo 5)",
+          "s": "pendente"
+        }
+      ]
+    }
+  ],
+  "aprovacoes": [],
+  "pendencias_manuais": []
+}

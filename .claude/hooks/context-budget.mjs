@@ -143,7 +143,8 @@ function main() {
   let j;
   try { j = JSON.parse(readFileSync(0, "utf8")); } catch { done(); }
   if (!j || typeof j !== "object") done();
-  const cwd = j.cwd || process.cwd();
+  // Raiz do projeto, não o cwd da chamada: o agente pode estar num subdiretório (ex.: tasks/<id>/).
+  const cwd = process.env.CLAUDE_PROJECT_DIR || j.cwd || process.cwd();
   const cfg = config(cwd);
   const msgs = [];
   const agente = j.agent_id ? String(j.agent_id) : null;
