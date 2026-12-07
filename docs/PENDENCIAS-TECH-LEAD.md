@@ -1,6 +1,6 @@
 # Pendências para o Tech Lead
 
-> **Dono:** Tech Lead · **Revisão:** esvaziar conforme resolvido — pendência é dívida, não acervo · **Última revisão:** 2026-10-23
+> **Dono:** Tech Lead · **Revisão:** esvaziar conforme resolvido — pendência é dívida, não acervo · **Última revisão:** 2026-11-28
 
 Mecanismos de harness que o playbook usa sem prova no runtime em que vão rodar, e o que fazer com eles. Cada item diz o fallback em vigor enquanto a pendência não fecha.
 
@@ -22,6 +22,16 @@ Validado em 2026-09-29, Claude Code **2.1.220** e **2.1.284** (CLI alinhada ao a
 | 8 | Security-SRE em Opus nos planos sem Fable incluído, também em agente de **Workflow** | **2026-10-23, máquina Pro, Claude Code 2.1.309:** o `ANTHROPIC_DEFAULT_FABLE_MODEL` do `settings.local.json` **não** remapeia o alias `fable` de subagente (a chamada foi como `claude-fable-5-1` e voltou 429, sem gasto). Corrigido no mesmo dia com `model: "opus"` por chamada (`playbook-task.js` com `args.plano`, regra no Orchestrator), aplicado e provado em subagente comum (`claude-opus-5-5`, autoverificação ok). Falta provar a troca por chamada em agente de **Workflow** | Se o Workflow ignorar o `model` da chamada, a lente de segurança vai como Fable, volta 429 sem gasto e a `/task` sai `blocked` em `lentes` (falha de execução, não aprovação). Até provar, Security-SRE confiável só em máquina Max ou por delegação direta | Numa máquina Pro, uma `/task` pequena marcada como sensível: em `/workflows`, `lente: segurança` tem de rodar em Opus. A mesma `/task` prova a escalada do Coder (`coder r1` em Opus) |
 | 9 | `claude auth status --json` traz `subscriptionType` nas máquinas da equipe | Neste ambiente (token OAuth de sessão na nuvem) o campo não veio. **2026-10-23, máquina Pro:** veio `pro`, e o 429 do Fable confirmou que a conta é Pro (detecção certa no lado Pro); há relatos de Max aparecendo como `pro` | O script pede `--plano` quando o campo falta, e o erro de detecção cai no lado barato (Opus) | Rodar o script em uma máquina Pro e uma Max e conferir a detecção |
 | 10 | Piloto do Coder em Sonnet 5.5 | Depende de fatias reais (junto com a pendência 6) | Escalada para Opus em fatia de alto risco | Comparar taxa de reprovação Coder→Reviewer e custo por fatia concluída com o Coder em Opus; recuo pelo critério do ADR-010 |
+
+## ADR-012 — recursos nativos × playbook, e bypass registrado
+
+| # | Pendência | Por que não foi validado | Fallback em vigor | Como fechar |
+|---|---|---|---|---|
+| 11 | Aplicar o patch de bypass (`bypass-gate.mjs`, `protect-guardrails.mjs`, `settings.proposto.json`, `GOVERNANCE.proposto.md`) | Zona protegida: só o Tech Lead aplica (`docs/patches/README.md`) | A regra está documentada em `docs/bypass/` e no ADR-012, mas **sem trava mecânica**: o agente poderia rodar `gh pr merge` sem o hook | Aplicar o lote, rodar `test-bypass-gate` contra `.claude/hooks/`, reiniciar a sessão e pedir `gh pr merge 1` sem aprovação: tem de ser bloqueado |
+| 12 | Piloto de telemetria nativa (OTel) ao lado do `telemetry-emit.mjs` (A5) | Precisa de uma `/task` real | Emissor próprio segue como está | `node scripts/init-playbook.mjs --otel`, rodar uma `/task`, comparar com `relatorio-custos.mjs`; decidir no ADR-012 |
+| 13 | Empacotar como plugin (A6): hooks e `deny` viajam? | Docs: subagente de plugin ignora `hooks`/`permissionMode`/`mcpServers`; `deny` em plugin `[NÃO CONFIRMADO]` | `cp -R` do README | Plugin de teste num repo descartável; conferir que `bypass-gate` e `block-dangerous-git` seguem disparando |
+| 14 | Managed settings (A4), se o plano for Team/Enterprise | Depende do plano e do Owner da organização | `settings.json` do repo | Owner cria em claude.ai → Organization settings → Claude Code → Managed settings |
+| 15 | Remover hooks `.sh` legados e podar `00-orchestrator.md` (A7) | Zona protegida (hooks) / decisão editorial | Convivem com os `.mjs` | Patch do Tech Lead |
 
 ## Resolvidas
 

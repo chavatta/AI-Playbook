@@ -22,7 +22,7 @@ AI-Playbook/
 │   ├── agents/                    # 13 agentes (orchestrator + 12 especialistas), com modelo por papel
 │   ├── hooks/                     # Travas mecânicas em Node/.mjs — multiplataforma (push em main, guardrails, reviewer gate)
 │   ├── workflows/                 # playbook-task.js — o fluxo de desenvolvimento como script (ADR-005)
-│   ├── skills/                    # /task — abre uma task e dispara o fluxo
+│   ├── skills/                    # /task — abre uma task e dispara o fluxo; security-audit — método do Security-SRE (Cloudflare)
 │   └── settings.json              # Permissions deny + registro dos hooks
 ├── multi-agents/
 │   ├── ARCHITECTURE.md            # Doutrina: topologia, fluxos, anti-padrões
@@ -34,13 +34,17 @@ AI-Playbook/
 │                                  #   design funcional, modularização, monorepo, containers, EKS, DevSecOps+LGPD, testes,
 │                                  #   dados e contexto de IA, MCP, disciplina de saída de ferramenta)
 ├── scripts/
+│   ├── init-playbook.mjs          # Inicialização: confere pré-requisitos, travas, .gitignore, plano, branch protection e roda as suítes (--verificar não grava nada)
 │   ├── check-pii.sh               # Padrão de PII (CPF, CNPJ, celular) em fixtures/seeds — no CI, ao lado do gitleaks
+│   ├── validate-security-audit-windows.mjs # Validators da skill security-audit no Windows nativo
 │   ├── test-playbook-task.mjs         # Smoke test do fluxo por script, com agentes simulados — sem gastar quota
 │   ├── smoke-harness.mjs          # Prova no CLI real os mecanismos de hook/background do ADR-009 (gasta centavos)
 │   ├── quiet/                     # test-quiet, lint-quiet, analise-quiet: só falhas e resumo (praticas/12)
 │   └── telemetria/                # Relatório de custos: custo por tipo em dólar, razão de cache, cache quebrado
 ├── docs/
-│   ├── ADR-001-modelos-por-agente.md … ADR-011-revisao-humana-e-dados-pessoais-autorizados.md
+│   ├── ADR-001-modelos-por-agente.md … ADR-010-familias-e-esforco-por-agente.md
+│   ├── ADR-012-recursos-nativos-vs-playbook-e-bypass.md  # O que é nativo × política do playbook; regra de bypass registrado
+│   ├── bypass/                    # Pedido (executor), autorização (Tech Lead) e registro de exceção a uma regra — ex.: Claude mergear PR
 │   ├── ISO-MAPPING.md             # Rastreabilidade ISO 27001 / ISO 42001 → evidência → status
 │   ├── EVIDENCIAS-E-METRICAS.md   # Retenção de evidência, métricas do playbook, cadência de revisão
 │   ├── COMPETENCIA.md             # Registro de quem leu o onboarding e quando (ISO 42001 A.4.6)

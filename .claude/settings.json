@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -46,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -57,7 +57,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -69,7 +69,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/block-dangerous-git.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-dangerous-git.mjs"
           }
         ]
       },
@@ -78,7 +78,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/protect-guardrails.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-guardrails.mjs"
           }
         ]
       },
@@ -87,7 +87,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -99,7 +99,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -109,7 +109,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/context-budget.mjs",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/context-budget.mjs",
             "timeout": 3
           }
         ]
@@ -121,7 +121,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -133,7 +133,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -144,7 +144,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -155,7 +155,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/check-reviewer-gate.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-reviewer-gate.mjs"
           }
         ]
       },
@@ -163,7 +163,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -174,7 +174,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -185,7 +185,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -196,7 +196,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]
@@ -207,7 +207,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --no-warnings .claude/hooks/telemetry-emit.mjs --runtime=claude-code",
+            "command": "node --no-warnings \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/telemetry-emit.mjs --runtime=claude-code",
             "timeout": 3
           }
         ]

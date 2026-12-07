@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão do projeto</title>
+<style>
+:root{--bg:#F5F7FA;--sf:#fff;--bd:#E4E8EE;--tx:#0F1419;--mu:#4A5563;--tr:#E9EDF2;--ac:#F5A524;--okb:#E3F5EA;--okf:#136B3A;--inb:#E6EEFF;--inf:#1D4ED8;--wb:#FFF1D6;--wf:#7A4F00;--dg:#A3261B;--dgb:#FBE4E1}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1217;--sf:#171D25;--bd:#2A323D;--tx:#E8ECF1;--mu:#A9B3C1;--tr:#232B36;--okb:#15291E;--okf:#6FD39B;--inb:#16233F;--inf:#8FB4FF;--wb:#2A2214;--wf:#F5B848;--dg:#F2897E;--dgb:#2e1a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,Inter,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--bd);background:var(--sf);position:sticky;top:0;z-index:2}
+h1{margin:0;font-size:20px}h1 span{background:var(--ac);color:#0F1419;padding:1px 8px;border-radius:6px;margin-right:8px}
+h2{font-size:15px;margin:0 0 10px}main{max-width:1200px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.g2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;min-width:0;overflow-x:auto}
+.mu{color:var(--mu)}.sm{font-size:12px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--okb);color:var(--okf)}.in{background:var(--inb);color:var(--inf)}.wn{background:var(--wb);color:var(--wf)}.dg{background:var(--dgb);color:var(--dg)}.nt{background:var(--tr);color:var(--mu)}
+.bar{height:8px;background:var(--tr);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.fase{border-top:1px solid var(--bd);padding:10px 0}.fase:first-of-type{border:0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+ul{margin:6px 0 0;padding:0;list-style:none}li{padding:3px 0;display:flex;gap:8px;align-items:flex-start}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:5px 6px;border-top:1px solid var(--bd);vertical-align:top}th{font-size:12px;color:var(--mu);border:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.node{border:2px solid var(--bd);border-radius:8px;padding:6px 10px;background:var(--sf);min-width:92px;text-align:center}
+.node.active{border-color:var(--ac);box-shadow:0 0 0 3px #F5A52444;animation:p 1.4s infinite}.node.done{border-color:var(--okf)}.node.blocked{border-color:var(--dg)}
+@keyframes p{50%{box-shadow:0 0 0 6px #F5A52422}}@media (prefers-reduced-motion:reduce){.node.active{animation:none}}
+.arr{color:var(--mu)}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ag{border:1px solid var(--bd);border-radius:8px;padding:8px}.ag.ativo{border-color:var(--ac);background:var(--wb)}
+.feed{max-height:300px;overflow:auto;font:12px ui-monospace,Consolas,monospace}.feed div{padding:2px 0;border-top:1px solid var(--bd)}
+.live{width:9px;height:9px;border-radius:50%;background:var(--okf);display:inline-block;margin-right:6px}.live.off{background:var(--dg)}
+</style></head><body>
+<header><h1><span id="pn">…</span>Gestão do projeto</h1><div class="sm mu"><i id="lv" class="live off"></i><span id="up">conectando…</span></div></header>
+<main>
+ <section class="card"><div class="row"><h2>Progresso geral</h2><b id="pg"></b></div><div class="bar"><i id="pgb" style="width:0"></i></div></section>
+ <section class="card"><div class="row"><h2>Tokens e custo estimado</h2><b id="tkc"></b></div><div class="sm mu" id="tksub"></div><div id="tk" style="margin-top:8px"></div></section>
+ <section class="card"><div class="row"><h2>O que o Claude está fazendo agora</h2><span id="agst"></span></div><div class="sm mu" id="agsub"></div><div style="max-height:calc(11 * 2.1em);overflow-y:auto;margin-top:8px;border-top:1px solid var(--bd)"><table id="agora"></table></div></section>
+ <div class="g2">
+  <section class="card"><h2>Etapas (fases do brief)</h2><div id="fases"></div></section>
+  <div style="display:grid;gap:16px;align-content:start">
+   <section class="card"><h2>Bloqueios</h2><ul id="bloq"></ul></section>
+   <section class="card"><h2>Pendências</h2><ul id="pend"></ul></section>
+   <section class="card"><h2>Aprovações e decisões (ADRs)</h2><div id="adrs"></div></section>
+  </div>
+ </div>
+ <section class="card"><h2>Fluxo do workflow (playbook-task)</h2><div id="flow"></div><p class="sm mu" id="flowsub"></p></section>
+ <div class="g2">
+  <section class="card"><h2>Agentes</h2><div class="agents" id="agents"></div></section>
+  <section class="card"><h2>Telemetria <span id="tel" class="pill nt"></span></h2><div class="feed" id="feed"></div></section>
+ </div>
+ <section class="card"><h2>Tasks</h2><div id="tasks"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const pill=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`
+const sc={feito:['feito','ok'],andamento:['em andamento','in'],pendente:['pendente','nt'],bloqueado:['bloqueado','dg']}
+const STAGES=[['recon','Recon'],['planner','Plan'],['coder','Code'],['reviewer','Review'],['security','Segurança'],['gate','Gate']]
+function render(s){
+ const P=s.projeto,fs=P.fases||[]
+ document.getElementById('pn').textContent=P.nome||'Projeto';document.title=(P.nome||'Projeto')+' · Gestão'
+ const it=fs.flatMap(f=>f.itens||[]),done=it.filter(i=>i.s==='feito').length
+ const pct=fs.length?Math.round(fs.reduce((a,f)=>a+(f.status==='feito'?1:(f.itens&&f.itens.length?f.itens.filter(i=>i.s==='feito').length/f.itens.length:0)),0)/fs.length*100):0
+ $('pg').textContent=pct+'% do MVP · '+done+'/'+it.length+' itens detalhados'
+ $('pgb').style.width=pct+'%'
+ $('fases').innerHTML=fs.map(f=>{const n=(f.itens||[]).length,d=(f.itens||[]).filter(i=>i.s==='feito').length,[l,c]=sc[f.status]||sc.pendente
+  return `<div class="fase"><div class="row"><b>Fase ${f.id}: ${esc(f.nome)}</b>${pill(l,c)}</div>${n?`<div class="bar" style="margin:6px 0"><i style="width:${d/n*100}%"></i></div><ul>${f.itens.map(i=>`<li>${pill((sc[i.s]||sc.pendente)[0],(sc[i.s]||sc.pendente)[1])}<span>${esc(i.t)}</span></li>`).join('')}</ul>`:''}</div>`}).join('')
+ const bl=[...fs.flatMap(f=>(f.itens||[]).filter(i=>i.s==='bloqueado').map(i=>i.t+': '+(i.bloqueio||''))),...s.tasks.filter(t=>t.estado==='blocked').map(t=>'Task '+t.id+' bloqueada')]
+ $('bloq').innerHTML=bl.length?bl.map(b=>`<li>${pill('bloqueio','dg')}<span>${esc(b)}</span></li>`).join(''):'<li class="mu">Nenhum bloqueio.</li>'
+ $('pend').innerHTML=(P.pendencias_manuais||[]).map(b=>`<li>${pill('manual','wn')}<span>${esc(b)}</span></li>`).join('')||'<li class="mu">Nada.</li>'
+ const ok=s.adrs.filter(a=>/Aprovado|Aceito/.test(a.status)).length
+ const lab=a=>/spike/.test(a.status)?['aprovado, spike pendente','wn']:/Aceito/.test(a.status)?['aceito','ok']:/Aprovado/.test(a.status)?['aprovado','ok']:[a.status,'nt']
+ $('adrs').innerHTML=`<p class="sm mu">${ok}/${s.adrs.length} ADRs aprovados. ${(P.aprovacoes||[]).map(a=>esc(a.t)+' por '+esc(a.quem)+' em '+esc(a.data)).join('; ')}</p><table><tr><th>ID</th><th>Decisão</th><th>Status</th></tr>${s.adrs.map(a=>{const l=lab(a);return `<tr><td>${a.id}</td><td>${esc(a.titulo)}</td><td>${pill(l[0],l[1])}</td></tr>`}).join('')}</table>`
+ const T=s.tasks.filter(t=>t.log.length).slice(-1)[0]
+ const ag=Object.fromEntries(s.agentes.map(a=>[a.nome,a]))
+ const state=k=>{
+  if(s.agentes.some(a=>a.nome.includes(k)&&a.estado==='ativo'))return'active'
+  const evs=T?T.log.filter(e=>(e.agent||'').toLowerCase().includes(k)):[];const l=evs[evs.length-1]
+  if(!l)return'';if(l.status==='blocked'||l.event==='blocked')return'blocked';if(l.event==='started')return'active';return'done'}
+ $('flow').innerHTML=`<div class="flow">${STAGES.map(([k,n],i)=>`${i?'<span class="arr">→</span>':''}<div class="node ${state(k)}"><b>${n}</b><div class="sm mu">${state(k)||'aguardando'}</div></div>`).join('')}<span class="arr">→</span><div class="node ${T&&T.estado==='done'?'done':''}"><b>Done</b></div></div>`
+ $('flowsub').textContent=T?`Task: ${T.id} (${T.estado}). Estados vêm do run-log.md e da telemetria.`:'Nenhuma task com atividade ainda. Rode /task e o fluxo passa a se mover aqui.'
+ $('agents').innerHTML=s.agentes.map(a=>`<div class="ag ${a.estado==='ativo'?'ativo':''}"><div class="row"><b class="sm">${esc(a.nome)}</b>${pill(a.estado,a.estado==='ativo'?'wn':'nt')}</div><div class="sm mu">${a.execucoes} exec · ${a.ferramentas} tools</div></div>`).join('')
+ const K=s.tokens||{},KT=K.total,fm=n=>n>=1e6?(n/1e6).toFixed(2)+' M':n>=1e3?(n/1e3).toFixed(1)+' k':String(n||0),us=v=>'US$ '+(v||0).toFixed(2)
+ if(K.erro){$('tkc').textContent='';$('tksub').textContent='Erro lendo transcrições: '+K.erro;$('tk').innerHTML=''}
+ else if(!KT||!KT.chamadas){$('tkc').textContent=us(0);$('tksub').textContent='Nenhuma transcrição do Claude Code encontrada ainda para este projeto.';$('tk').innerHTML=''}
+ else{$('tkc').textContent=us(KT.custo_usd)
+  $('tksub').textContent=`Hoje: ${us(K.hoje.custo_usd)} · última hora: ${us(K.ultima_hora.custo_usd)} · ${KT.chamadas} chamadas em ${K.transcricoes} transcrições${K.sem_preco?` · ${K.sem_preco} sem preço na tabela`:''}. ${K.nota}`
+  $('tk').innerHTML=`<table><tr><th>Modelo</th><th>Chamadas</th><th>Entrada</th><th>Escrita cache</th><th>Releitura cache</th><th>Saída</th><th>Custo</th></tr>${K.por_modelo.map(m=>`<tr><td class="sm">${esc(m.modelo)}</td><td>${m.chamadas}</td><td>${fm(m.entrada)}</td><td>${fm(m.escrita)}</td><td>${fm(m.releitura)}</td><td>${fm(m.saida)}</td><td><b>${us(m.custo_usd)}</b></td></tr>`).join('')}<tr><td><b>Total</b></td><td>${KT.chamadas}</td><td>${fm(KT.entrada)}</td><td>${fm(KT.escrita)}</td><td>${fm(KT.releitura)}</td><td>${fm(KT.saida)}</td><td><b>${us(KT.custo_usd)}</b></td></tr></table>`}
+ const A=s.atividade||{acoes:[]},stc={'trabalhando':'wn','aguardando você':'dg','parado':'nt','sem eventos':'nt'}
+ $('agst').innerHTML=pill(A.estado||'—',stc[A.estado]||'nt')
+ const hs=A.ultimo_ha_seg,SA=A.subagentes||[];$('agsub').innerHTML=(SA.length?`<b>Subagentes em execução:</b> ${SA.map(x=>pill(x.tipo,'wn')+' <span class="mu">desde '+esc(new Date(x.desde).toLocaleTimeString('pt-BR'))+'</span>').join(' ')}<br>`:'')+(hs==null?'Sem eventos de telemetria ainda.':`Última ação há ${hs<60?hs+' s':Math.round(hs/60)+' min'}. Mostra a sessão principal e os subagentes, com ou sem workflow.`)
+ $('agora').innerHTML=A.acoes.length?`<tr style="position:sticky;top:0;background:var(--sf)"><th>Hora</th><th>Quem</th><th>Ação</th><th>Em quê</th></tr>${A.acoes.slice(0,40).map(a=>`<tr><td class="sm">${esc(new Date(a.ts).toLocaleTimeString('pt-BR'))}</td><td class="sm">${esc(a.agente)}</td><td>${a.ok===false?pill(a.acao,'dg'):a.ok?pill(a.acao,'ok'):pill(a.acao,'in')}</td><td class="sm">${esc(a.alvo)}</td></tr>`).join('')}`:''
+ $('tel').textContent=s.telemetria.configurada?(s.telemetria.url==='spool com eventos'?'spool local':'ligada'):'desligada (sem PLAYBOOK_TELEMETRY_URL)'
+ $('feed').innerHTML=s.eventos.slice(-80).reverse().map(e=>`<div>${esc(String(e.ts).slice(11,19))} <b>${esc(e.type)}</b> ${esc(typeof e.agent==='string'?e.agent:'')} ${esc(e.task_id||'')}</div>`).join('')||'<div class="mu">Sem eventos. Ative com PLAYBOOK_TELEMETRY_URL=spool (ADR-008) e reinicie o Claude Code.</div>'
+ $('tasks').innerHTML=s.tasks.length?`<table><tr><th>Task</th><th>Objetivo</th><th>Complex.</th><th>Sensível</th><th>Estado</th><th>Artefatos</th></tr>${s.tasks.map(t=>`<tr><td>${esc(t.id)}</td><td>${esc(t.objetivo)}</td><td>${esc(t.complexidade)}</td><td>${esc(t.sensivel)}</td><td>${pill(t.estado,t.estado==='done'?'ok':t.estado==='blocked'?'dg':'in')}</td><td class="sm">${esc(t.artifacts.join(', '))}</td></tr>`).join('')}</table>`:'<p class="mu">Nenhuma task aberta ainda (a Sessão B abre a primeira).</p>'
+}
+async function tick(){try{const r=await fetch('/api/state',{cache:'no-store'});const s=await r.json();render(s);$('lv').className='live';$('up').textContent='atualizado '+new Date(s.gerado).toLocaleTimeString('pt-BR')}catch(e){$('lv').className='live off';$('up').textContent='sem conexão: rode node gestao/serve.mjs'}}
+tick();setInterval(tick,3000)
+</script></body></html>

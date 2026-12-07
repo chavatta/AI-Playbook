@@ -21,6 +21,8 @@ Um padrão de desenvolvimento com IA baseado em **um time de agentes especializa
 
 ## 2. Setup (uma vez por máquina)
 
+> **Atalho:** depois de clonar o repo, `node scripts/init-playbook.mjs` confere e prepara o que vem a seguir (pré-requisitos, travas, `.gitignore`, plano da assinatura, branch protection, suítes de teste), cria o `gestao/projeto.json` do painel de gestão com o nome do projeto atual (de `package.json`, do `origin` ou da pasta; `--nome` e `--prefixo-adr` sobrescrevem) e diz o que falta. `--verificar` só confere, sem gravar nada. Os passos abaixo continuam valendo — o script não substitui a leitura nem as decisões do Tech Lead.
+
 1. Instale o [Claude Code](https://claude.com/claude-code) e autentique.
 2. Instale o [Node.js](https://nodejs.org) ≥ 18 (`brew install node` / `winget install OpenJS.NodeJS.LTS`) — os hooks são scripts Node e rodam idênticos em macOS, Linux e Windows, sem configuração por sistema.
 3. Clone o repo do projeto (que já contém a pasta `.claude/` deste playbook).
@@ -45,7 +47,7 @@ Um padrão de desenvolvimento com IA baseado em **um time de agentes especializa
 
 Os campos marcados 🔒 no 00 escalam ao **Tech Lead**, não ao Architect — custo recorrente, contrato com terceiro, risco jurídico ou de dados pessoais não são decisão de projeto.
 
-Para adotar o playbook em um repo que ainda não o tem: copie `.claude/`, `multi-agents/`, `praticas/`, `scripts/`, `tasks/_TEMPLATE/` (não as tasks deste próprio playbook), `docs/`, `GOVERNANCE.md`, `README.md`, `DESENVOLVIMENTO-COM-IA.md` e este arquivo para a raiz do repo — detalhe completo em [README.md](README.md#adotando-em-um-repositório). No repo novo, apague `docs/patches/` (são propostas de mudança nas travas *deste* playbook) e `docs/COMPETENCIA.md`, que fica só no repo do playbook. Preencha o `praticas/00` do projeto novo (passo 6), que não vem preenchido do repo de origem.
+Para adotar o playbook em um repo que ainda não o tem: copie `.claude/`, `multi-agents/`, `praticas/`, `scripts/`, `gestao/` (sem `projeto.json`: o `init-playbook.mjs` cria o do projeto), `tasks/_TEMPLATE/` (não as tasks deste próprio playbook), `docs/`, `GOVERNANCE.md`, `README.md`, `DESENVOLVIMENTO-COM-IA.md` e este arquivo para a raiz do repo — detalhe completo em [README.md](README.md#adotando-em-um-repositório). No repo novo, apague `docs/patches/` (são propostas de mudança nas travas *deste* playbook) e `docs/COMPETENCIA.md`, que fica só no repo do playbook. Preencha o `praticas/00` do projeto novo (passo 6), que não vem preenchido do repo de origem.
 
 ---
 
@@ -113,7 +115,7 @@ tasks/2026-07-31_export-csv/
 1. Descreva bem o objetivo (o brief nasce da sua descrição).
 2. Responda blockers quando um agente perguntar.
 3. **Leia o diff inteiro** do PR antes de marcar ready — a responsabilidade é sua.
-4. Merge é decisão humana, sempre via PR revisado.
+4. Merge é decisão humana, sempre via PR revisado. Se você quer que o Claude faça o merge de um PR específico, é **bypass**: você (o executor) abre o pedido em `docs/bypass/pedidos/`, o Tech Lead autoriza em `docs/bypass/aprovados/` e o uso fica registrado — uma autorização por PR, uso único (`docs/bypass/README.md`, `GOVERNANCE.md` §2.7 e §6.5, quando o patch do ADR-012 estiver aplicado).
 
 ---
 
