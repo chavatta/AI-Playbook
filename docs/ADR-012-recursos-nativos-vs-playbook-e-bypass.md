@@ -1,4 +1,4 @@
-# ADR-011 — Recursos nativos do Claude Code × playbook, e a regra de bypass registrado
+# ADR-012 — Recursos nativos do Claude Code × playbook, e a regra de bypass registrado
 
 **Status:** Proposto — vale a partir do patch aplicado pelo Tech Lead (`docs/patches/README.md`); a parte de documentação (`docs/bypass/`, `scripts/init-playbook.mjs`) já vale
 **Data:** 2026-11-28

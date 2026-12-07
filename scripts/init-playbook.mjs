@@ -296,7 +296,7 @@ function passoTravas(s) {
   } else ok("travas.legado", "sem hooks .sh legados duplicados");
 }
 
-// ---------------------------------------------------------------- 4. bypass (ADR-011)
+// ---------------------------------------------------------------- 4. bypass (ADR-012)
 const ORDEM = { PULADO: 0, OK: 1, AVISO: 2, FALHA: 3 };
 
 function passoBypass(s) {
@@ -318,7 +318,7 @@ function passoBypass(s) {
   } else if (patch) {
     partes.push("patch de bypass pendente de aplicação pelo Tech Lead (docs/patches/README.md)");
     sobe("AVISO", "O Tech Lead aplica docs/patches/bypass-gate.mjs em .claude/hooks/ e registra no settings.json (docs/patches/README.md).");
-  } else partes.push("ADR-011 (bypass) não presente neste repositório");
+  } else partes.push("ADR-012 (bypass) não presente neste repositório");
 
   if (patch || hook || dirBypass) {
     const faltam = dirs.filter((d) => !existsSync(aqui("docs", "bypass", d)));

@@ -115,7 +115,7 @@ tasks/2026-07-31_export-csv/
 1. Descreva bem o objetivo (o brief nasce da sua descrição).
 2. Responda blockers quando um agente perguntar.
 3. **Leia o diff inteiro** do PR antes de marcar ready — a responsabilidade é sua.
-4. Merge é decisão humana, sempre via PR revisado. Se você quer que o Claude faça o merge de um PR específico, é **bypass**: você (o executor) abre o pedido em `docs/bypass/pedidos/`, o Tech Lead autoriza em `docs/bypass/aprovados/` e o uso fica registrado — uma autorização por PR, uso único (`docs/bypass/README.md`, `GOVERNANCE.md` §2.7 e §6.5, quando o patch do ADR-011 estiver aplicado).
+4. Merge é decisão humana, sempre via PR revisado. Se você quer que o Claude faça o merge de um PR específico, é **bypass**: você (o executor) abre o pedido em `docs/bypass/pedidos/`, o Tech Lead autoriza em `docs/bypass/aprovados/` e o uso fica registrado — uma autorização por PR, uso único (`docs/bypass/README.md`, `GOVERNANCE.md` §2.7 e §6.5, quando o patch do ADR-012 estiver aplicado).
 
 ---
 

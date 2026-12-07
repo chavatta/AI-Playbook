@@ -43,7 +43,7 @@ AI-Playbook/
 │   └── telemetria/                # Relatório de custos: custo por tipo em dólar, razão de cache, cache quebrado
 ├── docs/
 │   ├── ADR-001-modelos-por-agente.md … ADR-010-familias-e-esforco-por-agente.md
-│   ├── ADR-011-recursos-nativos-vs-playbook-e-bypass.md  # O que é nativo × política do playbook; regra de bypass registrado
+│   ├── ADR-012-recursos-nativos-vs-playbook-e-bypass.md  # O que é nativo × política do playbook; regra de bypass registrado
 │   ├── bypass/                    # Pedido (executor), autorização (Tech Lead) e registro de exceção a uma regra — ex.: Claude mergear PR
 │   ├── ISO-MAPPING.md             # Rastreabilidade ISO 27001 / ISO 42001 → evidência → status
 │   ├── EVIDENCIAS-E-METRICAS.md   # Retenção de evidência, métricas do playbook, cadência de revisão

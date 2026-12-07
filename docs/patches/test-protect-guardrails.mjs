@@ -22,7 +22,7 @@ const CASES = [
   ["agente relativo",             { file_path: ".claude/agents/reviewer.md" }, "BLOCK"],
   ["agente absoluto",             { file_path: "/home/u/repo/.claude/agents/coder.md" }, "BLOCK"],
   ["notebook em agents",          { notebook_path: ".claude/agents/x.ipynb" }, "BLOCK"],
-  // ---- bypass (ADR-011): aprovação é do Tech Lead ----
+  // ---- bypass (ADR-012): aprovação é do Tech Lead ----
   ["aprovação de bypass relativa", { file_path: "docs/bypass/aprovados/BYP-2026-11-28-01.md" }, "BLOCK"],
   ["aprovação de bypass absoluta", { file_path: "/home/u/repo/docs/bypass/aprovados/BYP-2026-11-28-01.md" }, "BLOCK"],
   ["aprovação de bypass Windows", { file_path: "C:\\repo\\docs\\bypass\\aprovados\\BYP-2026-11-28-01.md" }, "BLOCK"],

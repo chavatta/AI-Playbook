@@ -42,7 +42,7 @@ if (inDir(".claude/agents")) {
 if (p === "GOVERNANCE.md" || p.endsWith("/GOVERNANCE.md")) {
   block("BLOQUEADO: GOVERNANCE.md é a lei do playbook — só o Tech Lead altera (GOVERNANCE.md §6).");
 }
-// Aprovações de bypass (GOVERNANCE.md §2.7 e §6.5, ADR-011): só o Tech Lead as cria. Agente que escrevesse
+// Aprovações de bypass (GOVERNANCE.md §2.7 e §6.5, ADR-012): só o Tech Lead as cria. Agente que escrevesse
 // aqui se autorizaria sozinho. O pedido (docs/bypass/pedidos/) continua livre para o agente.
 if (inDir("docs/bypass/aprovados")) {
   block("BLOQUEADO: docs/bypass/aprovados/ guarda as autorizações de bypass e só o Tech Lead as cria, à mão, fora da sessão do agente (GOVERNANCE.md §2.7). O agente escreve apenas o pedido em docs/bypass/pedidos/.");

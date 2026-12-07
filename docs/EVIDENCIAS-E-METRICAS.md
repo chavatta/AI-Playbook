@@ -28,7 +28,7 @@ Regra prática: **se não está no git, não aconteceu.**
 | Histórico de PR (revisor, aprovação, checks) | 27001 A.5.3, A.8.32 | GitHub | Vida do repositório |
 | `docs/ADR-*.md` | 27001 A.8.27 · 42001 A.6.2.3 | Repo, versionado | Permanente |
 | Aceite de risco residual pelo Tech Lead | 27001 A.5.4 · 42001 A.3.2 | No artifact, com nome e data | 3 anos |
-| Bypass de regra: `docs/bypass/pedidos/`, `aprovados/`, `USOS.jsonl`, `REGISTRO.md` | 27001 A.5.15, A.8.2, A.5.3 · 42001 A.6 | Repo, versionado (`docs/ADR-011`) | 3 anos |
+| Bypass de regra: `docs/bypass/pedidos/`, `aprovados/`, `USOS.jsonl`, `REGISTRO.md` | 27001 A.5.15, A.8.2, A.5.3 · 42001 A.6 | Repo, versionado (`docs/ADR-012`) | 3 anos |
 
 **Por que 3 anos:** é um ciclo completo de certificação ISO (auditoria inicial + duas de manutenção). Retenção menor deixa o primeiro ciclo sem lastro.
 

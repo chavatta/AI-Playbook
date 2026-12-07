@@ -204,7 +204,7 @@ const CASES = [
     return { antes, depois: arvore(raiz).join("|"), gi, giDepois: readFileSync(join(raiz, ".gitignore"), "utf8") };
   }, (r) => r.antes === r.depois && r.gi === r.giDepois],
 
-  // ---- bypass (ADR-011)
+  // ---- bypass (ADR-012)
   ["patch de bypass sem o hook → AVISO pendente", () => roda(criaRaiz({ arquivos: { "docs/patches/bypass-gate.mjs": "//\n", "docs/bypass/pedidos/.gitkeep": "", "docs/bypass/aprovados/.gitkeep": "" } }), modoCheck),
     (r) => r.code === 0 && r.st("bypass") === "AVISO" && /pendente de aplicação pelo Tech Lead/.test(r.p("bypass").detalhe) && /docs\/patches\/README\.md/.test(r.p("bypass").detalhe)],
   ["hook de bypass existente mas não registrado → FALHA", () => roda(criaRaiz({ arquivos: { ".claude/hooks/bypass-gate.mjs": "//\n", "docs/bypass/pedidos/.gitkeep": "", "docs/bypass/aprovados/.gitkeep": "" } }), modoCheck),
@@ -213,7 +213,7 @@ const CASES = [
     const s = settingsBase(); s.hooks.PreToolUse.push({ matcher: "Bash", ...hookCmd("bypass-gate") });
     return roda(criaRaiz({ settings: s, arquivos: { ".claude/hooks/bypass-gate.mjs": "//\n", "docs/bypass/pedidos/.gitkeep": "", "docs/bypass/aprovados/.gitkeep": "" } }), modoCheck);
   }, (r) => r.code === 0 && r.st("bypass") === "OK"],
-  ["sem ADR-011 no repositório → PULADO", () => roda(criaRaiz(), modoCheck),
+  ["sem ADR-012 no repositório → PULADO", () => roda(criaRaiz(), modoCheck),
     (r) => r.st("bypass") === "PULADO"],
   ["docs/bypass/{pedidos,aprovados} criadas com .gitkeep fora de --verificar; não em --verificar", () => {
     const arqs = { "docs/patches/bypass-gate.mjs": "//\n" };
